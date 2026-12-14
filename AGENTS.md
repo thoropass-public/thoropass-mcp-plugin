@@ -113,6 +113,7 @@ Claude users get these as skills; other agents can follow the same steps from `p
 ## Editing this plugin
 
 - Layout: `.claude-plugin/marketplace.json` (marketplace), `plugins/thoropass-compliance/` (plugin, `.mcp.json`, `skills/`).
+- OpenAI plugin directory (ChatGPT and Codex): `openai/plugin.json` is the package manifest (listing, review test cases, release notes) and `openai/README.md` is the README shipped in that package. They live outside the plugin directory so the Claude plugin does not ship them. `scripts/build-openai-package.sh` builds the zip to upload at platform.openai.com/plugins from the plugin's skills, `.mcp.json` and icon. Keep `version` equal in `openai/plugin.json` and `.claude-plugin/plugin.json`; the script fails otherwise. A new zip goes through OpenAI review. Changes on the MCP server are picked up without a new zip, but new tools stay unavailable in ChatGPT until OpenAI approves them.
 - Each skill is `skills/<name>/SKILL.md` with `name`, `description` (trigger phrases) and `metadata.version` in the front matter, then Workflow, Response format and Guardrails sections. Supporting files go in `skills/<name>/references/`.
 - New skills must use only tools listed above, state whether they write data, and list them in `plugins/thoropass-compliance/README.md`.
 - Validate before opening a PR (CI runs the same commands):
